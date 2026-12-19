@@ -1,0 +1,5 @@
+Oficina Squishy — site estatico
+Extraia todos os arquivos na mesma pasta. index.html deve ficar na raiz da hospedagem. Na Vercel use o preset Other, sem comando de build, com a pasta raiz como diretorio de saida.
+Checkout conectado a https://pay.cakto.com.br/mdomzt8_1486597?sck=pagina-de-vendas
+Pixel Meta 1606082544561734 preservado com PageView. UTMs e fbclid sao repassados ao checkout. Fontes Google Fonts requerem internet.
+Nenhuma compra foi realizada nos testes.
