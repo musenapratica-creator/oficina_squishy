@@ -61,12 +61,24 @@ let width=()=>rail.scrollWidth/3;rail.scrollLeft=width();rail.onmouseenter=()=>h
 rail.onscroll=()=>{let w=width();if(rail.scrollLeft<w*.45)rail.scrollLeft+=w;else if(rail.scrollLeft>w*1.55)rail.scrollLeft-=w};
 setInterval(()=>{if(!stop&&!hover&&!pop.open)rail.scrollLeft++},36);
 for(let [id,d] of [['prev',-1],['next',1]])document.getElementById(id).onclick=()=>{toggle(true);rail.scrollLeft+=d*width()/8};
+const TRK_KEYS = ['utm_source','utm_medium','utm_campaign','utm_content','utm_term','utm_id','src','sck','fbclid'];
+const TRK_STORE = 'trk_utm', TRK_TTL = 7 * 24 * 3600 * 1000;
+function trackingParams(search) {
+ const url = new URLSearchParams(search), found = {};
+ TRK_KEYS.forEach(k => { const v = url.get(k); if (v) found[k] = v; });
+ try {
+  if (Object.keys(found).length) localStorage.setItem(TRK_STORE, JSON.stringify({ t: Date.now(), p: found }));
+  const saved = JSON.parse(localStorage.getItem(TRK_STORE) || 'null');
+  if (!Object.keys(found).length && saved && Date.now() - saved.t < TRK_TTL) return new URLSearchParams(saved.p);
+ } catch (e) {}
+ return new URLSearchParams(found);
+}
 function checkoutURL(search) {
  const destination = new URL(checkout);
- const incoming = new URLSearchParams(search);
- for (const key of ['utm_source','utm_medium','utm_campaign','utm_content','utm_term','utm_id','fbclid']) {
+ const incoming = trackingParams(search);
+ for (const key of TRK_KEYS) {
   const value = incoming.get(key);
-  if (value) destination.searchParams.set(key, value);
+  if (value && !destination.searchParams.has(key)) destination.searchParams.set(key, value);
  }
  const ck = n => (document.cookie.match('(?:^|; )' + n + '=([^;]*)') || [])[1];
  const fbc = ck('_fbc') || (incoming.get('fbclid') ? 'fb.1.' + Date.now() + '.' + incoming.get('fbclid') : '');
