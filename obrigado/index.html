@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Compra confirmada • Oficina Squishy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Baloo+2:wght@700;800&family=Nunito:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#ffedf3;color:#422649;font:500 18px/1.6 Nunito,Arial,sans-serif}main{width:min(100% - 36px,900px);margin:32px auto 60px}a{color:inherit}.brand{display:block;text-align:center;font:800 30px 'Baloo 2',sans-serif;text-decoration:none;color:#c91d63;margin-bottom:28px}.card{background:#fffaf1;border-radius:36px;padding:clamp(24px,5vw,55px);text-align:center;box-shadow:0 15px 50px #71334512}.icon{display:grid;place-items:center;width:70px;height:70px;border-radius:24px;background:#eae1ff;color:#7950c6;margin:0 auto 22px;font-size:35px}h1,h2{font-family:'Baloo 2',sans-serif;line-height:1.1;margin:12px 0}h1{font-size:clamp(36px,7vw,59px)}h1 span{color:#c91d63}h2{font-size:29px}p{max-width:600px;margin:20px auto}.guide{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;text-align:left;margin:32px 0}.step{background:white;padding:22px;border-radius:20px}.step strong{font:800 23px 'Baloo 2',sans-serif;color:#7950c6}.step p{font-size:16px;margin:10px 0}.notice{background:#eae1ff;border-radius:20px;padding:20px;font-size:16px}.cta{display:inline-block;border-radius:40px;background:#c91d63;color:white;padding:15px 26px;text-decoration:none;font-weight:900;margin:20px 0 8px;box-shadow:0 5px #891647}.cta:focus-visible,a:focus-visible{outline:3px solid #7950c6;outline-offset:5px}details{text-align:left;border-bottom:1px solid #dfb6ce;padding:18px 0;font-size:16px}summary{font-weight:900;cursor:pointer}footer{text-align:center;font-size:14px;margin-top:26px}@media(max-width:650px){.guide{grid-template-columns:1fr}.card{border-radius:24px}main{margin-top:20px}}
+</style>
+<!-- Esta página recebe o comprador depois do pagamento na Wiven.
+A Compra (Purchase) é enviada pela própria Wiven (pixel + API de Conversões).
+Aqui disparamos só PageView e um evento personalizado de contagem,
+para NÃO duplicar a Compra no Gerenciador de Eventos. -->
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];
+t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}
+(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','1606082544561734');
+fbq('track','PageView');
+(function(){
+  var q=new URLSearchParams(location.search),k='os_obrigado_'+(q.get('order')||q.get('orderId')||q.get('transaction')||'');
+  var utm={};['utm_source','utm_medium','utm_campaign','utm_content','utm_term'].forEach(function(n){if(q.get(n))utm[n]=q.get(n)});
+  try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1')}catch(e){}
+  fbq('trackCustom','ObrigadoVisualizado',utm);
+})();
+</script>
+</head>
+<body>
+<noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=1606082544561734&amp;ev=PageView&amp;noscript=1"></noscript>
+<main>
+<div class="brand">✿ Oficina Squishy</div>
+<div class="card">
+<div class="icon" aria-hidden="true">♡</div>
+<h1>Obrigada pela sua compra!<br><span>A diversão vai começar.</span></h1>
+<p>Assim que o pagamento é aprovado, enviamos para o seu e-mail o link para baixar os moldes em PDF.</p>
+<h2 style="margin-top:36px">Como pegar seus moldes</h2>
+<div class="guide">
+<div class="step"><strong>Abra seu e-mail</strong><p>Procure a mensagem de confirmação da compra, enviada para o e-mail que você informou no pagamento.</p></div>
+<div class="step"><strong>Baixe o PDF</strong><p>Clique no botão de download da mensagem e salve o arquivo no celular ou no computador.</p></div>
+<div class="step"><strong>Imprima e monte</strong><p>Imprima em folha A4, pinte, recorte, una com fita e recheie com algodão. Um adulto acompanha o recorte.</p></div>
+</div>
+<div class="notice">Pagou no Pix? A aprovação costuma levar poucos minutos. Se o e-mail não chegar, confira as pastas <b>Spam</b> e <b>Promoções</b>.</div>
+<details><summary>Não recebi o e-mail</summary><p>Confira se o pagamento foi aprovado e se o e-mail informado na compra está correto. Se ainda assim não encontrar, responda o e-mail de confirmação ou fale com o suporte informado nele.</p></details>
+</div>
+<footer>Oficina Squishy • Boas criações em família!</footer>
+</main>
+</body></html>
