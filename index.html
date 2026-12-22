@@ -68,7 +68,12 @@ function checkoutURL(search) {
   const value = incoming.get(key);
   if (value) destination.searchParams.set(key, value);
  }
+ const ck = n => (document.cookie.match('(?:^|; )' + n + '=([^;]*)') || [])[1];
+ const fbc = ck('_fbc') || (incoming.get('fbclid') ? 'fb.1.' + Date.now() + '.' + incoming.get('fbclid') : '');
+ const fbp = ck('_fbp');
+ if (fbc) destination.searchParams.set('fbc', decodeURIComponent(fbc));
+ if (fbp) destination.searchParams.set('fbp', decodeURIComponent(fbp));
  return destination.href;
 }
-document.querySelector('#buy').href = checkoutURL(location.search);
+const buy=document.querySelector('#buy');buy.href=checkoutURL(location.search);buy.addEventListener('click',()=>{buy.href=checkoutURL(location.search)});
 </script></body></html>
